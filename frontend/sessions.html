@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Sessions</title>
+  <style>
+    /* Basic navigation and style layout */
+    nav a { margin-right: 10px; text-decoration: none; }
+    nav { margin-bottom: 15px; }
+    .timer { font-weight: bold; margin-left: 8px; }
+  </style>
+</head>
+<body>
+
+<!-- Redirect check -->
+<script>
+(async function () {
+  const res = await fetch('/api/me', { credentials: 'include' });
+  if (res.status !== 200) {
+    window.location.href = '/index.html?msg=' + encodeURIComponent('Please log in first');
+  }
+})();
+</script>
+
+  <h1>LegDay</h1>
+
+  <!-- Navigation bar for site pages -->
+  <nav>
+    <a href="/">LegDay</a> |
+    <a href="/exercises.html">Exercises</a> |
+    <a href="/workouts.html">Workouts</a> |
+    <a href="/sessions.html">Sessions</a>
+  </nav>
+
+  <!-- Section to start a new workout session -->
+  <h2>Start Session</h2>
+  <form id="start-form">
+    <label>Workout:</label>
+    <select id="workoutSelect"></select>
+    <button type="submit">Start</button>
+  </form>
+
+  <!-- Filter section for sessions by date -->
+  <h3>Filter Sessions</h3>
+  <form id="filter-form">
+    <input type="date" id="from">
+    <input type="date" id="to">
+    <button type="submit">Apply</button>
+  </form>
+
+  <!-- Session list and details -->
+  <h2>Sessions</h2>
+  <div id="noHistory" style="display:none;">No completed workouts found.</div>
+  <ul id="session-list"></ul>
+
+  <!-- Displays the details of the selected session -->
+  <h2>Session Details</h2>
+  <div id="session-details"></div>
+
+  <!-- Link to the associated JavaScript logic -->
+  <script src="/js/sessions.js"></script>
+</body>
+</html>

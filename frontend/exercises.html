@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise Library</title>
+  <style>
+    /* Grid and list view styling */
+    nav a { margin-right: 10px; text-decoration: none; }
+    nav { margin-bottom: 15px; }
+    .toolbar { margin: 10px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); gap: 10px; }
+    .card { border: 1px solid #ccc; padding: 8px; }
+    .thumb { width: 100%; height: 100px; background: #eee; display: block; object-fit: cover; }
+    .list .card { display: flex; gap: 10px; align-items: center; }
+    .hidden { display: none; }
+    #suggestionBox { margin-top: 20px; }
+    #suggestionInput { width: 100%; max-width: 500px; }
+  </style>
+</head>
+<body>
+  <h1>LegDay</h1>
+
+  <!-- Navigation menu -->
+  <nav>
+    <a href="/">LegDay</a> |
+    <a href="/exercises.html">Exercises</a> |
+    <a href="/workouts.html">Workouts</a> |
+    <a href="/sessions.html">Sessions</a>
+  </nav>
+
+  <!-- Exercise browsing and filtering -->
+  <h2>Exercise Library</h2>
+  <div class="toolbar">
+    <input id="search" placeholder="Search by name...">
+    <select id="sort">
+      <option value="alpha">Sort: A → Z</option>
+      <option value="group">Sort: Muscle Group</option>
+    </select>
+    <button id="viewGrid">Grid View</button>
+    <button id="viewList">List View</button>
+    <a href="#" id="suggest">Suggest New Exercise</a>
+  </div>
+
+  <!-- Grid and list containers -->
+  <div id="container" class="grid"></div>
+  <ul id="list" class="list hidden"></ul>
+
+  <!-- Suggestion input form -->
+  <div id="suggestionBox" class="hidden">
+    <h3>Suggest New Exercise</h3>
+    <textarea id="suggestionInput" rows="3" placeholder="Describe your new exercise idea..."></textarea><br>
+    <button id="submitSuggestion">Submit Suggestion</button>
+    <p id="suggestionMessage"></p>
+  </div>
+
+  <!-- JS for exercises page logic -->
+  <script src="/js/exercises.js"></script>
+</body>
+</html>

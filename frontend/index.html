@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LegDay</title>
+  <style>
+    /* Simple styling for home page */
+    nav a { margin-right: 10px; text-decoration: none; }
+    nav { margin-bottom: 15px; }
+    #auth-area a, #auth-area button { margin-left: 10px; }
+    #message { margin-top: 10px; color: green; }
+  </style>
+</head>
+<body>
+  <h1>LegDay</h1>
+
+  <!-- Main navigation -->
+  <nav>
+    <a href="/">LegDay</a> |
+    <a href="/exercises.html">Exercises</a> |
+    <a href="/workouts.html">Workouts</a> |
+    <a href="/sessions.html">Sessions</a>
+    <span id="auth-area">
+      <a href="/login.html" id="loginLink">Login</a>
+      <a href="/register.html" id="registerLink">Register</a>
+      <button id="logoutBtn" style="display:none;">Logout</button>
+    </span>
+  </nav>
+
+  <!-- Landing message -->
+  <p>Welcome to LegDay! Use the navigation above to browse your workouts, sessions, and exercises.</p>
+
+  <script>
+    async function refreshAuthUI() {
+      try {
+        const res = await fetch('/api/me', { credentials: 'include' });
+        const loggedIn = res.status === 200;
+        const logoutBtn = document.getElementById('logoutBtn');
+        const loginLink = document.getElementById('loginLink');
+        const registerLink = document.getElementById('registerLink');
+
+        if (loggedIn) {
+          logoutBtn.style.display = 'inline-block';
+          loginLink.style.display = 'none';
+          registerLink.style.display = 'none';
+        } else {
+          logoutBtn.style.display = 'none';
+          loginLink.style.display = 'inline-block';
+          registerLink.style.display = 'inline-block';
+        }
+      } catch {
+        // leave defaults
+      }
+    }
+
+    document.getElementById('logoutBtn').onclick = async function () {
+      await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+      window.location.href = '/login.html';
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const msg = params.get('msg');
+      if (msg) {
+        document.getElementById('message').textContent = msg;
+      }
+      refreshAuthUI();
+    });
+  </script>
+</body>
+</html>

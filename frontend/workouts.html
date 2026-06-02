@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Workouts</title>
+  <style>
+    /* Simple visual layout */
+    nav a { margin-right: 10px; text-decoration: none; }
+    nav { margin-bottom: 15px; }
+    .summary { border:1px solid #ccc; padding:8px; margin-top:10px; }
+  </style>
+</head>
+<body>
+
+<!-- authentication check -->
+<script>
+(async function () {
+  const res = await fetch('/api/me', { credentials: 'include' });
+  if (res.status !== 200) {
+    window.location.href = '/index.html?msg=' + encodeURIComponent('Please log in first');
+  }
+})();
+</script>
+
+  <h1>LegDay</h1>
+
+  <!-- Site-wide navigation -->
+  <nav>
+    <a href="/">LegDay</a> |
+    <a href="/exercises.html">Exercises</a> |
+    <a href="/workouts.html">Workouts</a> |
+    <a href="/sessions.html">Sessions</a>
+  </nav>
+
+  <!-- Form for creating a new workout -->
+  <h2>Create Workout</h2>
+  <form id="create-form">
+    <input id="wname" placeholder="Workout name (≤50 chars)" maxlength="50" required>
+
+    <!-- Add exercise section -->
+    <div>
+      <label>Add Exercise:</label>
+      <select id="exerciseSelect">
+        <option value="">Loading exercises...</option>
+      </select>
+      <input id="sets" type="text" placeholder="Sets" required>
+      <input id="reps" type="text" placeholder="Reps (e.g., 8-10)" required>
+      <input id="weight" type="text" placeholder="Weight (lb)">
+      <input id="rest" type="text" placeholder="Rest (sec)">
+      <button type="button" id="addExercise">Add</button>
+      <button type="button" id="cancelWorkout">Cancel</button>
+    </div>
+
+    <!-- Planned exercises preview -->
+    <h4>Planned Exercises</h4>
+    <ul id="planned"></ul>
+    <div class="summary">
+      <h4>Workout Summary</h4>
+      <pre id="summaryBox">(empty)</pre>
+    </div>
+
+    <!-- Save workout button -->
+    <button type="submit">Save Workout</button>
+  </form>
+
+  <hr>
+
+  <!-- Displays saved workouts -->
+  <h2>Workout Library</h2>
+  <ul id="workout-list"></ul>
+
+  <script src="/js/workouts.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Login - LegDay</title>
+  <style>
+    nav a { margin-right: 10px; text-decoration: none; }
+    nav { margin-bottom: 15px; }
+    #error { color: red; }
+    #success { color: green; }
+  </style>
+</head>
+<body>
+  <h1>LegDay</h1>
+
+  <nav>
+    <a href="/">LegDay</a> |
+    <a href="/exercises.html">Exercises</a> |
+    <a href="/workouts.html">Workouts</a> |
+    <a href="/sessions.html">Sessions</a>
+  </nav>
+
+  <h2>Login</h2>
+  <form id="login-form">
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+    <button type="submit">Login</button>
+  </form>
+
+  <button type="button" id="forgotBtn">Forgot Password?</button>
+
+<div id="forgotBox" style="margin-top:10px; display:none;">
+  <input type="email" id="forgotEmail" placeholder="Enter your email">
+  <button id="sendReset">Send Reset Link</button>
+  <div id="forgotMsg" style="margin-top:5px; color:blue;"></div>
+</div>
+
+
+  <div id="error"></div>
+  <div id="success"></div>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('error').textContent = data.error || 'Login failed';
+        return;
+      }
+
+      document.getElementById('success').textContent = 'Login successful.';
+      setTimeout(() => window.location.href = '/index.html?msg=Login successful', 700);
+    });
+  </script>
+</body>
+</html>
+
+<script>
+  // Show/hide reset box
+  document.getElementById('forgotBtn').onclick = () => {
+    document.getElementById('forgotBox').style.display = 'block';
+  };
+
+  // Send reset request
+  document.getElementById('sendReset').onclick = async () => {
+    const email = document.getElementById('forgotEmail').value.trim();
+    const msg = document.getElementById('forgotMsg');
+    msg.textContent = "";
+
+    if (!email) {
+      msg.style.color = 'red';
+      msg.textContent = "Please enter your email.";
+      return;
+    }
+
+    const res = await fetch('/api/password/request-reset', {
+      method: 'POST',
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    });
+
+    const data = await res.json();
+    msg.style.color = res.ok ? 'green' : 'red';
+    msg.textContent = data.message || data.error;
+  };
+</script>
